@@ -55,7 +55,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
   return (
     <header
       ref={headerRef}
-      className={`sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md transition-shadow duration-300 ${
+      className={`sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md transition-shadow duration-300 print:hidden ${
         scrolled || mobileOpen
           ? 'shadow-[0_1px_0_0_#dce6f2,0_8px_24px_-16px_rgba(15,50,92,0.16)]'
           : ''
@@ -73,7 +73,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
         </button>
 
         {/* Desktop Nav Tabs */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-1">
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
           {NAV_TABS.map((tab) => {
             const isActive = activeView === 'home' && activeSection === tab.sectionId;
             return (
@@ -82,7 +82,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
                 type="button"
                 onClick={() => handleClick(tab.view, tab.sectionId)}
                 aria-current={isActive ? 'true' : undefined}
-                className={`rounded-[6px] px-3.5 py-2 text-[14.5px] font-semibold transition-colors ${
+                className={`whitespace-nowrap shrink-0 rounded-[6px] px-2.5 xl:px-3.5 py-2 text-[13.5px] xl:text-[14.5px] font-semibold transition-colors ${
                   isActive
                     ? 'bg-[#EEF5FC] text-[#1D63B8]'
                     : 'text-[#314761] hover:bg-[#F4F7FB] hover:text-[#1D63B8]'
@@ -95,24 +95,15 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
         </nav>
 
         {/* Desktop Right CTA */}
-        <div className="hidden lg:flex items-center gap-3">
-          {activeView !== 'home' && (
-            <button
-              type="button"
-              onClick={() => handleClick('home', 'coverage')}
-              className="rounded-[6px] px-3.5 py-2 text-[14px] font-semibold text-[#1D63B8] hover:bg-[#EEF5FC]"
-            >
-              Back to Home
-            </button>
-          )}
+        <div className="hidden lg:flex shrink-0 items-center">
           <button
             type="button"
             onClick={() => handleClick('home', 'get-quotes')}
-            className="group inline-flex items-center gap-1.5 rounded-[6px] bg-[#1D63B8] px-5 py-2.5 text-[14.5px] font-semibold text-white shadow-[0_2px_8px_rgba(29,99,184,0.22)] transition-all hover:bg-[#154F97] hover:shadow-[0_6px_16px_rgba(29,99,184,0.3)] active:scale-[0.985]"
+            className="group whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 rounded-[6px] bg-[#1D63B8] px-4 xl:px-5 py-2.5 text-[14px] xl:text-[14.5px] font-semibold text-white shadow-[0_2px_8px_rgba(29,99,184,0.22)] transition-all hover:bg-[#154F97] hover:shadow-[0_6px_16px_rgba(29,99,184,0.3)] active:scale-[0.985]"
           >
             <span>Get Quotes</span>
             <ChevronRight
-              className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
               strokeWidth={2.4}
             />
           </button>
