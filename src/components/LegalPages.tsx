@@ -30,28 +30,28 @@ export function LegalPages({ activeTab, onSwitchTab, onBackHome }: LegalPageProp
           role="tab"
           aria-selected={activeTab === 'privacy'}
           onClick={() => onSwitchTab('privacy')}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-[8px] px-3 sm:px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-all ${
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-[8px] px-2.5 sm:px-5 py-2.5 text-[13px] sm:text-[14px] font-semibold transition-all ${
             activeTab === 'privacy'
               ? 'bg-white text-[#10243E] shadow-sm'
               : 'text-[#465A73] hover:text-[#10243E]'
           }`}
         >
-          <Shield className="h-4 w-4 shrink-0 text-[#1D63B8]" />
-          <span className="truncate">Privacy Policy</span>
+          <Shield className="hidden min-[400px]:block h-4 w-4 shrink-0 text-[#1D63B8]" />
+          <span>Privacy Policy</span>
         </button>
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === 'terms'}
           onClick={() => onSwitchTab('terms')}
-          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-[8px] px-3 sm:px-5 py-2.5 text-[13.5px] sm:text-[14px] font-semibold transition-all ${
+          className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-[8px] px-2.5 sm:px-5 py-2.5 text-[13px] sm:text-[14px] font-semibold transition-all ${
             activeTab === 'terms'
               ? 'bg-white text-[#10243E] shadow-sm'
               : 'text-[#465A73] hover:text-[#10243E]'
           }`}
         >
-          <FileText className="h-4 w-4 shrink-0 text-[#1D63B8]" />
-          <span className="truncate">Terms of Service</span>
+          <FileText className="hidden min-[400px]:block h-4 w-4 shrink-0 text-[#1D63B8]" />
+          <span>Terms of Service</span>
         </button>
       </div>
 

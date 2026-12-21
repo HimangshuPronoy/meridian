@@ -180,10 +180,11 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigate('home', 'get-quotes')}
-                className="flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-[8px] bg-[#1D63B8] px-5 py-3 text-[15px] font-semibold text-white shadow-[0_4px_12px_rgba(29,99,184,0.28)] active:bg-[#154F97]"
+                className="flex min-h-[48px] w-full items-center justify-center gap-1.5 rounded-[8px] bg-[#1D63B8] px-4 py-3 text-[14.5px] sm:text-[15px] font-semibold text-white shadow-[0_4px_12px_rgba(29,99,184,0.28)] active:bg-[#154F97]"
               >
-                <span>Get Quotes — Free Coverage Check</span>
-                <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
+                <span className="min-[390px]:hidden">Get Free Quotes</span>
+                <span className="hidden min-[390px]:inline">Get Quotes — Free Check</span>
+                <ChevronRight className="h-4 w-4 shrink-0" strokeWidth={2.5} />
               </button>
             </motion.div>
           )}

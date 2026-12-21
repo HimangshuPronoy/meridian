@@ -233,7 +233,7 @@ export function IntakeFormSection({
           </div>
 
           {/* Right Form Area */}
-          <div className="px-5 py-8 sm:px-10 sm:py-10 lg:col-span-8 lg:px-12 lg:py-12">
+          <div className="px-4 py-7 sm:px-10 sm:py-10 lg:col-span-8 lg:px-12 lg:py-12">
             {result ? (
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
@@ -252,20 +252,20 @@ export function IntakeFormSection({
                   will text or reach out shortly to go over your options.
                 </p>
 
-                <div className="mt-7 w-full max-w-[460px] rounded-[12px] border border-[#DCE6F2] bg-[#F4F7FB] p-4 text-left text-[13px] sm:text-[13.5px] text-[#314761] space-y-2">
-                  <div className="flex flex-wrap justify-between gap-2">
+                <div className="mt-7 w-full max-w-[460px] rounded-[12px] border border-[#DCE6F2] bg-[#F4F7FB] p-4 text-left text-[13px] sm:text-[13.5px] text-[#314761] space-y-2.5">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
                     <span className="text-[#64778F]">Reference ID</span>
                     <span className="font-semibold text-[#0F2D54] tabular-nums">
                       {result.referenceId}
                     </span>
                   </div>
-                  <div className="flex flex-wrap justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
                     <span className="text-[#64778F]">Consent timestamp</span>
-                    <span className="font-medium text-[#0F2D54] tabular-nums">
+                    <span className="font-medium text-[#0F2D54] tabular-nums break-words">
                       {new Date(result.consentTimestampIso).toLocaleString()}
                     </span>
                   </div>
-                  <div className="flex flex-wrap justify-between gap-2">
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
                     <span className="text-[#64778F]">CRM routing</span>
                     <span className="font-medium text-[#1D63B8]">
                       {result.deliveredToWebhook
@@ -305,7 +305,7 @@ export function IntakeFormSection({
                     Coverage you&apos;d like checked{' '}
                     <span className="font-normal text-[#64778F]">(optional)</span>
                   </span>
-                  <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
+                  <div className="flex flex-wrap gap-2">
                     {INTEREST_CHIPS.map((chip) => {
                       const active = interests.includes(chip.id);
                       return (
@@ -361,7 +361,7 @@ export function IntakeFormSection({
                 </div>
 
                 {/* Phone + State + ZIP */}
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-12">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4 sm:grid-cols-12">
                   <label className="col-span-2 block sm:col-span-6">
                     <span className="text-[13.5px] font-semibold text-[#10243E]">
                       Phone Number *
@@ -456,7 +456,7 @@ export function IntakeFormSection({
                           type="button"
                           aria-pressed={active}
                           onClick={() => setIncomeRange(opt)}
-                          className={`min-h-[48px] rounded-[8px] border px-2.5 sm:px-3 py-2.5 text-[13.5px] sm:text-[14.5px] font-semibold transition-all ${
+                          className={`min-h-[48px] rounded-[8px] border px-2 sm:px-3 py-2.5 text-[13px] sm:text-[14.5px] font-semibold leading-tight transition-all ${
                             active
                               ? 'border-[#1D63B8] bg-[#1D63B8] text-white shadow-[0_4px_12px_rgba(29,99,184,0.22)]'
                               : 'border-[#DCE6F2] bg-[#F4F7FB] text-[#10243E] hover:border-[#1D63B8]/60 hover:bg-[#EEF5FC] active:bg-[#E3EEF9]'

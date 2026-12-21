@@ -175,7 +175,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
                 <button
                   type="button"
                   onClick={() => handleClick('privacy')}
-                  className={`min-h-[44px] rounded-[8px] border text-[14px] font-medium transition-colors ${
+                  className={`min-h-[44px] rounded-[8px] border px-2 text-[13px] sm:text-[14px] font-medium transition-colors ${
                     activeView === 'privacy'
                       ? 'border-[#1D63B8] bg-[#EEF5FC] text-[#1D63B8]'
                       : 'border-[#DCE6F2] bg-[#F8FAFD] text-[#314761]'
@@ -186,7 +186,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
                 <button
                   type="button"
                   onClick={() => handleClick('terms')}
-                  className={`min-h-[44px] rounded-[8px] border text-[14px] font-medium transition-colors ${
+                  className={`min-h-[44px] rounded-[8px] border px-2 text-[13px] sm:text-[14px] font-medium transition-colors ${
                     activeView === 'terms'
                       ? 'border-[#1D63B8] bg-[#EEF5FC] text-[#1D63B8]'
                       : 'border-[#DCE6F2] bg-[#F8FAFD] text-[#314761]'

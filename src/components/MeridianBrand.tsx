@@ -19,7 +19,7 @@ export function MeridianLogo({
       src={light ? lockupWhite : lockupNavy}
       alt="Meridian Coverage Group"
       className={`block w-auto select-none ${
-        compact ? 'h-[40px] sm:h-[44px]' : 'h-[44px] sm:h-[48px]'
+        compact ? 'h-[36px] sm:h-[44px]' : 'h-[44px] sm:h-[48px]'
       }`}
       draggable={false}
     />

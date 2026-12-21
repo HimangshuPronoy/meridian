@@ -74,7 +74,7 @@ export function HeroSection({ onSelectInterest, onSeeHowItWorks }: HeroSectionPr
                 Independent Brokerage
               </span>
 
-              <h1 className="mt-4 sm:mt-5 editorial-serif text-[36px] sm:text-[48px] xl:text-[58px] font-normal leading-[1.06] text-[#0F2D54]">
+              <h1 className="mt-4 sm:mt-5 editorial-serif text-[34px] min-[390px]:text-[38px] sm:text-[48px] xl:text-[58px] font-normal leading-[1.06] text-[#0F2D54]">
                 Clear coverage for{' '}
                 <span className="relative inline-block italic text-[#1D63B8] pr-1">
                   every chapter
@@ -115,7 +115,7 @@ export function HeroSection({ onSelectInterest, onSeeHowItWorks }: HeroSectionPr
             </motion.div>
 
             {/* Right framed family photo (clean bottom room on desktop only; stacked cleanly on mobile!) */}
-            <div className="px-4 pb-4 sm:px-8 sm:pb-5 lg:col-span-7 lg:p-6 lg:pb-28">
+            <div className="px-3.5 pb-3.5 sm:px-8 sm:pb-5 lg:col-span-7 lg:p-6 lg:pb-32 xl:pb-28">
               <div className="relative overflow-hidden rounded-[14px] sm:rounded-[16px] aspect-[4/3] lg:aspect-[16/11] shadow-[0_16px_40px_-22px_rgba(15,50,92,0.28)]">
                 <motion.img
                   src={heroImg}
@@ -129,32 +129,32 @@ export function HeroSection({ onSelectInterest, onSeeHowItWorks }: HeroSectionPr
             </div>
           </div>
 
-          {/* Quick-select bar: normal flow on mobile/tablet (zero overlap!), floating overlay on desktop */}
+          {/* Quick-select bar: clean stacked rows on mobile (zero clipping!), 2x2 on tablet, single row on desktop */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="relative z-20 mx-4 mb-4 rounded-[12px] border border-[#DCE6F2] bg-white p-4 shadow-[0_10px_28px_-14px_rgba(15,50,92,0.16)] sm:mx-8 sm:mb-6 sm:p-5 lg:absolute lg:inset-x-7 lg:bottom-5 lg:mx-auto lg:mb-0 lg:max-w-[1200px] lg:px-6 lg:py-4 lg:shadow-[0_14px_38px_-14px_rgba(15,50,92,0.18)]"
+            className="relative z-20 mx-3.5 mb-3.5 rounded-[12px] border border-[#DCE6F2] bg-white p-4 shadow-[0_10px_28px_-14px_rgba(15,50,92,0.16)] sm:mx-8 sm:mb-6 sm:p-5 lg:absolute lg:inset-x-7 lg:bottom-5 lg:mx-auto lg:mb-0 lg:max-w-[1200px] lg:px-6 lg:py-4 lg:shadow-[0_14px_38px_-14px_rgba(15,50,92,0.18)]"
           >
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <p className="shrink-0 text-[15px] sm:text-[16px] font-semibold tracking-[-0.01em] text-[#0F2D54]">
                 Which coverage fits your household?
               </p>
 
-              <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-2 sm:flex sm:flex-wrap sm:items-center">
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4 xl:flex xl:flex-nowrap xl:items-center xl:gap-2.5">
                 {QUICK_OPTIONS.map(({ id, label, Icon }) => (
                   <button
                     key={id}
                     type="button"
                     onClick={() => onSelectInterest(id)}
-                    className="group inline-flex min-h-[44px] items-center justify-between sm:justify-center gap-2 rounded-[8px] border border-[#DCE6F2] bg-[#F8FAFD] px-3.5 py-2.5 text-[13.5px] font-medium text-[#10243E] transition-all hover:border-[#1D63B8] hover:bg-[#EEF5FC] active:bg-[#E3EEF9]"
+                    className="group flex w-full min-w-0 min-h-[48px] items-center justify-between gap-3 rounded-[9px] border border-[#DCE6F2] bg-[#F8FAFD] px-4 py-2.5 text-[14.5px] sm:text-[14px] font-medium text-[#10243E] transition-all hover:border-[#1D63B8] hover:bg-[#EEF5FC] active:bg-[#E3EEF9] xl:w-auto xl:min-h-[44px] xl:px-3.5 xl:gap-2.5"
                   >
-                    <span className="inline-flex items-center gap-2">
-                      <Icon className="h-4 w-4 shrink-0 text-[#1D63B8]" strokeWidth={2} />
-                      <span className="whitespace-nowrap">{label}</span>
+                    <span className="flex min-w-0 items-center gap-2.5 xl:gap-2">
+                      <Icon className="h-[18px] w-[18px] shrink-0 text-[#1D63B8] xl:h-4 xl:w-4" strokeWidth={2} />
+                      <span className="truncate">{label}</span>
                     </span>
                     <ChevronRight
-                      className="h-3.5 w-3.5 shrink-0 text-[#64778F] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1D63B8]"
+                      className="h-4 w-4 shrink-0 text-[#64778F] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1D63B8] xl:h-3.5 xl:w-3.5"
                       strokeWidth={2.2}
                     />
                   </button>
