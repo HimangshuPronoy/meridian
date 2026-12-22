@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting — Meridian Coverage Group</title>
+    <script>
+      // Single-page-app fallback for GitHub Pages so direct hits to /quote,
+      // /health, /life, /privacy, /terms, etc. load cleanly with query strings intact.
+      // Works on both root custom domains and /meridian/ project pages.
+      (function () {
+        var l = window.location;
+        var base = l.pathname.indexOf('/meridian/') === 0 ? '/meridian' : '';
+        var route = l.pathname.slice(base.length) || '/';
+        var target =
+          base +
+          '/?__route=' +
+          encodeURIComponent(route + l.search) +
+          (l.hash || '');
+        l.replace(target);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>

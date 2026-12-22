@@ -75,7 +75,7 @@ export function HealthCoverageSection({ onSelectInterest }: CoverageSectionsProp
                   }
                   className="group inline-flex min-h-[44px] items-center gap-1.5 text-[15px] font-semibold text-[#1D63B8] hover:text-[#154F97]"
                 >
-                  <span>Check {plan.id === 'aca' ? 'ACA' : 'private'} options</span>
+                  <span>Check {plan.id === 'aca' ? 'Health Insurance' : 'private'} options</span>
                   <ChevronRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                 </button>
               </div>

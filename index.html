@@ -7,6 +7,17 @@
     <meta name="supported-color-schemes" content="light" />
     <meta name="theme-color" content="#FFFFFF" />
     <title>Meridian Coverage Group — Health, Life, Dental & Vision</title>
+    <script>
+      // Restore clean path when redirected from public/404.html (GitHub Pages SPA fallback)
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var restored = params.get('__route');
+        if (restored && restored.charAt(0) === '/' && restored.charAt(1) !== '/') {
+          var base = window.location.pathname.indexOf('/meridian/') === 0 ? '/meridian' : '';
+          window.history.replaceState(null, '', base + restored + window.location.hash);
+        }
+      })();
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta
