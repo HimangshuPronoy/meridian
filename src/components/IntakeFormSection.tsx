@@ -16,7 +16,7 @@ import {
 import { MeridianArc, MeridianMark } from './MeridianBrand';
 
 const INTEREST_CHIPS: { id: CoverageInterest; label: string }[] = [
-  { id: 'aca-health', label: 'ACA Health' },
+  { id: 'aca-health', label: 'Health Insurance' },
   { id: 'private-health', label: 'Private Health' },
   { id: 'life', label: 'Life' },
   { id: 'dental-vision', label: 'Dental & Vision' },
@@ -32,6 +32,7 @@ function formatPhone(raw: string) {
 interface IntakeFormSectionProps {
   preselectedInterest?: CoverageInterest | null;
   selectionNonce?: number;
+  standalone?: boolean;
   onOpenPrivacy: () => void;
   onBackHome: () => void;
   onSubmittedChange?: (submitted: boolean) => void;
@@ -40,6 +41,7 @@ interface IntakeFormSectionProps {
 export function IntakeFormSection({
   preselectedInterest,
   selectionNonce = 0,
+  standalone = false,
   onOpenPrivacy,
   onBackHome,
   onSubmittedChange,
@@ -168,7 +170,11 @@ export function IntakeFormSection({
     <section
       id="get-quotes"
       ref={cardRef}
-      className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 py-6 sm:py-8 scroll-mt-20"
+      className={
+        standalone
+          ? 'mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 pt-2 pb-8 scroll-mt-16'
+          : 'mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 py-6 sm:py-8 scroll-mt-20'
+      }
     >
       <div className="overflow-hidden rounded-[18px] border border-[#DCE6F2] bg-white shadow-[0_20px_55px_-28px_rgba(15,50,92,0.2)]">
         <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -193,14 +199,14 @@ export function IntakeFormSection({
                 in a minute.
               </h2>
               <p className="mt-4 text-[14.5px] sm:text-[15px] leading-[1.6] text-white/82">
-                Tell us a few quick details and a licensed Meridian Coverage Group LLC
-                representative will check ACA health, private plans, life, dental, and
-                vision availability in your area.
+                Tell us a few quick details and a licensed Meridian Coverage Group
+                representative will check health insurance, private plans, life, dental,
+                and vision availability in your area.
               </p>
 
               <ul className="mt-6 sm:mt-8 space-y-3 text-[14px] sm:text-[14.5px] text-white/90">
                 {[
-                  'Compare ACA subsidy & private plan options',
+                  'Compare health insurance & private plan options',
                   'No obligation or binding upon submission',
                   'Consent timestamp recorded with your request',
                 ].map((line) => (
@@ -248,7 +254,7 @@ export function IntakeFormSection({
                 </h3>
                 <p className="mt-3 max-w-[480px] text-[15px] sm:text-[16px] leading-relaxed text-[#465A73]">
                   A licensed rep from{' '}
-                  <strong className="text-[#0F2D54]">Meridian Coverage Group LLC</strong>{' '}
+                  <strong className="text-[#0F2D54]">Meridian Coverage Group</strong>{' '}
                   will text or reach out shortly to go over your options.
                 </p>
 

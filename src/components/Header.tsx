@@ -67,7 +67,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
           type="button"
           onClick={() => handleClick('home', 'coverage')}
           className="shrink-0 text-left focus-visible:outline-2"
-          aria-label="Meridian Coverage Group LLC home"
+          aria-label="Meridian Coverage Group home"
         >
           <MeridianLogo compact />
         </button>

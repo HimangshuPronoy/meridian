@@ -97,7 +97,7 @@ export const PROCESS_STEPS = [
 
 export const FAQ_ITEMS = [
   {
-    question: 'What types of insurance does Meridian Coverage Group LLC help with?',
+    question: 'What types of insurance does Meridian Coverage Group help with?',
     answer:
       'We operate as an independent brokerage focused on ACA Marketplace health plans, private health options, life insurance, dental coverage, and vision coverage. Availability varies by state, carrier, and eligibility.',
   },

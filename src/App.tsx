@@ -12,33 +12,114 @@ import { FaqSection } from './components/FaqSection';
 import { ClosingCtaSection } from './components/ClosingCtaSection';
 import { LegalPages } from './components/LegalPages';
 import { Footer } from './components/Footer';
+import { QuoteLandingPage } from './components/QuoteLandingPage';
 import type { CoverageInterest } from './data/siteData';
 
-function viewFromHash(): PageView {
+type AppRoute =
+  | { view: 'home' }
+  | { view: 'privacy' }
+  | { view: 'terms' }
+  | {
+      view: 'quote';
+      interest?: CoverageInterest;
+      headline?: string;
+      subheadline?: string;
+    };
+
+function resolveRoute(): AppRoute {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const hash = window.location.hash;
-  if (hash === '#/privacy') return 'privacy';
-  if (hash === '#/terms') return 'terms';
-  return 'home';
+
+  // Backwards-compatible hash links
+  if (hash === '#/privacy' || path === '/privacy') return { view: 'privacy' };
+  if (hash === '#/terms' || path === '/terms' || path === '/disclosures') {
+    return { view: 'terms' };
+  }
+
+  // Dedicated minimal ad landing URLs
+  if (path === '/quote' || path === '/quotes' || path === '/get-quotes') {
+    return { view: 'quote' };
+  }
+  if (path === '/health') {
+    return {
+      view: 'quote',
+      interest: 'aca-health',
+      headline: 'Check your health insurance options.',
+      subheadline:
+        'Answer a few quick questions and a licensed representative will text or call with available plans for your household.',
+    };
+  }
+  if (path === '/private-health') {
+    return {
+      view: 'quote',
+      interest: 'private-health',
+      headline: 'Compare private health options.',
+      subheadline:
+        'Share a few quick details and review private alternatives alongside health insurance plans in your state.',
+    };
+  }
+  if (path === '/life') {
+    return {
+      view: 'quote',
+      interest: 'life',
+      headline: 'Explore life insurance options.',
+      subheadline:
+        'Tell us a little about your household and a licensed representative will share tailored coverage choices.',
+    };
+  }
+  if (path === '/dental-vision') {
+    return {
+      view: 'quote',
+      interest: 'dental-vision',
+      headline: 'Check dental & vision coverage.',
+      subheadline:
+        'Request simple side-by-side options for preventive dental, exams, glasses, and contacts in under a minute.',
+    };
+  }
+
+  return { view: 'home' };
+}
+
+function pathForView(view: PageView): string {
+  if (view === 'privacy') return '/privacy';
+  if (view === 'terms') return '/terms';
+  return '/';
 }
 
 export default function App() {
-  const [view, setView] = useState<PageView>(viewFromHash);
+  const [route, setRoute] = useState<AppRoute>(resolveRoute);
   const [activeSection, setActiveSection] = useState<string>('coverage');
-  const [selectedInterest, setSelectedInterest] = useState<CoverageInterest | null>(null);
+  const [selectedInterest, setSelectedInterest] = useState<CoverageInterest | null>(
+    () => {
+      const initial = resolveRoute();
+      return initial.view === 'quote' && initial.interest ? initial.interest : null;
+    }
+  );
   const [selectionNonce, setSelectionNonce] = useState(0);
   const [isFormInView, setIsFormInView] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
-    const onHash = () => setView(viewFromHash());
-    window.addEventListener('hashchange', onHash);
-    return () => window.removeEventListener('hashchange', onHash);
+    const sync = () => {
+      const next = resolveRoute();
+      setRoute(next);
+      if (next.view === 'quote' && next.interest) {
+        setSelectedInterest(next.interest);
+        setSelectionNonce((n) => n + 1);
+      }
+    };
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
   }, []);
 
   // Track active header tab & whether the intake form is currently on screen
   useEffect(() => {
-    if (view !== 'home') return;
+    if (route.view !== 'home') return;
 
     const sectionIds = ['coverage', 'health', 'life-supplemental', 'faq'];
     const sectionObserver = new IntersectionObserver(
@@ -74,27 +155,27 @@ export default function App() {
       formObserver.disconnect();
       window.removeEventListener('scroll', onScroll);
     };
-  }, [view]);
+  }, [route.view]);
 
   const navigate = useCallback(
     (nextView: PageView, sectionId?: string) => {
-      if (nextView === 'privacy') {
-        window.location.hash = '#/privacy';
-        setView('privacy');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return;
-      }
-      if (nextView === 'terms') {
-        window.location.hash = '#/terms';
-        setView('terms');
+      // Preserve UTM / paid ad query params when moving between routes
+      const search = window.location.search;
+      const targetPath = pathForView(nextView);
+
+      if (nextView === 'privacy' || nextView === 'terms') {
+        if (window.location.pathname !== targetPath || window.location.hash) {
+          window.history.pushState({}, '', `${targetPath}${search}`);
+        }
+        setRoute({ view: nextView });
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
 
-      const wasAway = view !== 'home';
-      if (wasAway) {
-        window.location.hash = '';
-        setView('home');
+      const wasAway = route.view !== 'home';
+      if (wasAway || window.location.hash) {
+        window.history.pushState({}, '', `/${search}`);
+        setRoute({ view: 'home' });
       }
 
       if (sectionId) {
@@ -111,7 +192,7 @@ export default function App() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     },
-    [view]
+    [route.view]
   );
 
   const handleSelectInterest = useCallback(
@@ -125,18 +206,33 @@ export default function App() {
     [navigate]
   );
 
-  const showMobileBar = view === 'home' && pastHero && !isFormInView && !formSubmitted;
+  // Dedicated minimal ad landing route (/quote, /health, /private-health, /life, /dental-vision)
+  if (route.view === 'quote') {
+    return (
+      <MotionConfig reducedMotion="user">
+        <QuoteLandingPage
+          preselectedInterest={selectedInterest}
+          selectionNonce={selectionNonce}
+          headline={route.headline}
+          subheadline={route.subheadline}
+          onNavigate={navigate}
+        />
+      </MotionConfig>
+    );
+  }
+
+  const showMobileBar = route.view === 'home' && pastHero && !isFormInView && !formSubmitted;
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-white text-[#10243E]">
         <Header
-          activeView={view}
+          activeView={route.view}
           activeSection={activeSection}
           onNavigate={navigate}
         />
 
-        {view === 'home' ? (
+        {route.view === 'home' ? (
           <main>
             <HeroSection
               onSelectInterest={handleSelectInterest}
@@ -159,7 +255,7 @@ export default function App() {
           </main>
         ) : (
           <LegalPages
-            activeTab={view}
+            activeTab={route.view}
             onSwitchTab={(tab) => navigate(tab)}
             onBackHome={navigate}
           />
@@ -167,7 +263,7 @@ export default function App() {
 
         <Footer onNavigate={navigate} />
 
-        {/* Mobile Sticky Bottom CTA Bar (hides when already viewing the form or legal tabs) */}
+        {/* Mobile Sticky Bottom CTA Bar */}
         <AnimatePresence>
           {showMobileBar && (
             <motion.div
@@ -175,7 +271,7 @@ export default function App() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 90, opacity: 0 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DCE6F2] bg-white/95 backdrop-blur-md px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(15,50,92,0.18)] lg:hidden"
+              className="fixed inset-x-0 bottom-0 z-30 border-t border-[#DCE6F2] bg-white/95 backdrop-blur-md px-4 pt-2.5 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_-12px_rgba(15,50,92,0.18)] lg:hidden print:hidden"
             >
               <button
                 type="button"

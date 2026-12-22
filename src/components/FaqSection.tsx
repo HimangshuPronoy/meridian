@@ -17,7 +17,7 @@ export function FaqSection() {
         </h2>
         <p className="mt-4 text-[15px] leading-[1.55] text-[#465A73]">
           Straight answers about ACA health, private options, life, dental, vision, and
-          how Meridian Coverage Group LLC protects your privacy.
+          how Meridian Coverage Group protects your privacy.
         </p>
       </div>
 

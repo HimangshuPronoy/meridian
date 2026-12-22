@@ -118,7 +118,7 @@ export function HealthCoverageSection({ onSelectInterest }: CoverageSectionsProp
             </h2>
 
             <p className="mt-5 max-w-[580px] text-[15.5px] leading-[1.62] text-white/86">
-              Meridian Coverage Group LLC is an independent insurance brokerage — not tied
+              Meridian Coverage Group is an independent insurance brokerage — not tied
               to a single carrier. We check your state&apos;s plan availability, explain
               deductibles and benefits in plain language, and communicate by text or call
               on your schedule.

@@ -40,7 +40,7 @@ export function ClosingCtaSection({ onStartQuote }: ClosingCtaSectionProps) {
 
             <p className="mt-5 max-w-[420px] text-[15.5px] leading-[1.58] text-[#465A73]">
               Answer a few quick questions and a licensed rep will text or call with
-              your ACA health, private, life, dental, or vision options.
+              your health insurance, private, life, dental, or vision options.
             </p>
 
             <div className="mt-7">

@@ -16,7 +16,7 @@ export function Footer({ onNavigate }: FooterProps) {
               type="button"
               onClick={() => onNavigate('home', 'coverage')}
               className="inline-block text-left"
-              aria-label="Meridian Coverage Group LLC home"
+              aria-label="Meridian Coverage Group home"
             >
               <MeridianLogo compact />
             </button>
@@ -119,7 +119,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         <div className="mt-10 border-t border-[#DCE6F2] pt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between text-[12.5px] text-[#64778F]">
           <p>
-            © 2026 Meridian Coverage Group LLC. Independent insurance brokerage. Plan
+            © 2026 Meridian Coverage Group. Independent insurance brokerage. Plan
             availability, benefits, and subsidies depend on state, eligibility, and
             underwriting.
           </p>

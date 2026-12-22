@@ -48,7 +48,6 @@ export function MeridianMark({
 
 /**
  * Refined single-arc meridian underline echoing the compass logo's longitude line.
- * Used sparingly on hero & closing focal phrases so it reads distinctly Meridian.
  */
 export function MeridianArc({
   delay = 0.45,
@@ -91,99 +90,86 @@ export function MeridianArc({
 }
 
 /**
- * Animated continuous single-line blue ribbon icons for the 3-step How It Works flow.
+ * Crisp static vector icons for all 3 How It Works steps (zero scroll stutter,
+ * every graphic immediately visible including Step 3).
  */
 export function ProcessStepIcon({
   icon,
-  index,
 }: {
   icon: 'questions' | 'review' | 'enroll';
-  index: number;
 }) {
-  const delay = 0.12 + index * 0.15;
-  const strokeTransition = {
-    pathLength: { duration: 1.0, delay, ease: [0.22, 1, 0.36, 1] as const },
-    opacity: { duration: 0.25, delay },
-  };
-
   if (icon === 'questions') {
     return (
-      <svg viewBox="0 0 92 84" fill="none" className="w-[74px] h-[68px]" aria-hidden="true">
-        <motion.path
-          d="M22 66V18C22 14.7 24.7 12 28 12H62C65.3 12 68 14.7 68 18V54C68 57.3 65.3 60 62 60H32L22 68ZM33 27H57M33 38H52M33 49H44C49 49 52 52 56 46C59.2 41.2 66 43 68 47"
+      <svg viewBox="0 0 72 64" fill="none" className="h-[52px] w-[58px]" aria-hidden="true">
+        <rect
+          x="14"
+          y="9"
+          width="38"
+          height="46"
+          rx="6"
+          fill="#FFFFFF"
           stroke="#1D63B8"
-          strokeWidth="2.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={strokeTransition}
+          strokeWidth="2.4"
         />
-        <motion.circle
-          cx="68"
-          cy="14"
-          r="3.2"
-          fill="#C69E52"
-          initial={{ scale: 0 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.35, delay: delay + 0.55 }}
-        />
+        <path d="M23 22H43M23 31H43M23 40H35" stroke="#1D63B8" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="52" cy="14" r="6" fill="#C69E52" />
+        <path d="M49.5 14L51.3 15.8L54.8 12.2" stroke="#FFFFFF" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
 
   if (icon === 'review') {
     return (
-      <svg viewBox="0 0 92 84" fill="none" className="w-[74px] h-[68px]" aria-hidden="true">
-        <motion.path
-          d="M46 13C37.2 13 30 20 30 28.8C30 37.5 37.2 44.6 46 44.6C54.8 44.6 62 37.5 62 28.8C62 20 54.8 13 46 13ZM18 71C19.8 56.2 31.4 46.8 46 46.8C60.6 46.8 72.2 56.2 74 71M56 59L61 64L72 52"
+      <svg viewBox="0 0 72 64" fill="none" className="h-[52px] w-[58px]" aria-hidden="true">
+        <circle cx="31" cy="21" r="9.5" fill="#FFFFFF" stroke="#1D63B8" strokeWidth="2.4" />
+        <path
+          d="M14 52C15.5 40.5 22.5 34.5 31 34.5C39.5 34.5 46.5 40.5 48 52"
+          fill="#FFFFFF"
           stroke="#1D63B8"
-          strokeWidth="2.6"
+          strokeWidth="2.4"
+          strokeLinecap="round"
+        />
+        <circle cx="51" cy="40" r="10.5" fill="#EEF5FC" stroke="#C69E52" strokeWidth="2.4" />
+        <path
+          d="M46.5 40L49.8 43.2L55.8 36.8"
+          stroke="#0F325C"
+          strokeWidth="2.4"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0 }}
-          whileInView={{ pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={strokeTransition}
-        />
-        <motion.circle
-          cx="72"
-          cy="52"
-          r="3.2"
-          fill="#C69E52"
-          initial={{ scale: 0 }}
-          whileInView={{ scale: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.35, delay: delay + 0.55 }}
         />
       </svg>
     );
   }
 
   return (
-    <svg viewBox="0 0 98 84" fill="none" className="w-[82px] h-[68px]" aria-hidden="true">
-      <motion.path
-        d="M36 16C20 16 10 25 10 36.5C10 43.2 13.8 49.2 20 53L18.5 64L30.2 57.2C32 57.5 34 57.6 36 57.6C52 57.6 62 48.6 62 36.8C62 25 52 16 36 16ZM42 36.8C42 47.6 51.5 55.6 65.2 55.6C67 55.6 68.8 55.4 70.5 55.1L81.5 62L79.8 51.4C85 48 88 42.8 88 36.8C88 26.2 78.2 18.2 64.8 18.2C51.4 18.2 42 26.2 42 36.8Z"
+    <svg viewBox="0 0 80 64" fill="none" className="h-[52px] w-[66px]" aria-hidden="true">
+      {/* Back speech bubble */}
+      <path
+        d="M32 22C32 15.4 39.2 10 48 10C56.8 10 64 15.4 64 22C64 28.6 56.8 34 48 34C46.3 34 44.6 33.8 43 33.4L36 37L37.4 31.2C34 28.9 32 25.6 32 22Z"
+        fill="#FFFFFF"
+        stroke="#C69E52"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      {/* Front speech bubble */}
+      <path
+        d="M12 31C12 24.4 19.6 19 29 19C38.4 19 46 24.4 46 31C46 37.6 38.4 43 29 43C27 43 25 42.7 23.2 42.3L15.5 47L17.2 40.3C14 37.9 12 34.6 12 31Z"
+        fill="#FFFFFF"
         stroke="#1D63B8"
-        strokeWidth="2.6"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <circle cx="22.5" cy="31" r="1.9" fill="#1D63B8" />
+      <circle cx="29" cy="31" r="1.9" fill="#1D63B8" />
+      <circle cx="35.5" cy="31" r="1.9" fill="#1D63B8" />
+      {/* Tiny phone-check badge */}
+      <circle cx="62" cy="44" r="9.5" fill="#0F325C" />
+      <path
+        d="M58 44L60.8 46.8L66.3 41.2"
+        stroke="#FFFFFF"
+        strokeWidth="2.1"
         strokeLinecap="round"
         strokeLinejoin="round"
-        initial={{ pathLength: 0, opacity: 0 }}
-        whileInView={{ pathLength: 1, opacity: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={strokeTransition}
-      />
-      <motion.circle
-        cx="84"
-        cy="20"
-        r="3.2"
-        fill="#C69E52"
-        initial={{ scale: 0 }}
-        whileInView={{ scale: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.35, delay: delay + 0.55 }}
       />
     </svg>
   );

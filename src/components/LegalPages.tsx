@@ -351,7 +351,7 @@ export function LegalPages({ activeTab, onSwitchTab, onBackHome }: LegalPageProp
       {/* Bottom quick return CTA */}
       <div className="mt-8 flex flex-col gap-3 rounded-[14px] border border-[#DCE6F2] bg-[#F4F7FB] p-5 sm:flex-row sm:items-center sm:justify-between print:hidden">
         <p className="text-[14.5px] font-medium text-[#314761]">
-          Ready to check ACA health, private, life, dental, or vision options?
+          Ready to check health insurance, private, life, dental, or vision options?
         </p>
         <button
           type="button"

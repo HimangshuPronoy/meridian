@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
 import { PROCESS_STEPS } from '../data/siteData';
 import { ProcessStepIcon } from './MeridianBrand';
@@ -9,7 +8,10 @@ interface ProcessSectionProps {
 
 export function ProcessSection({ onStartQuote }: ProcessSectionProps) {
   return (
-    <section id="how-it-works" className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 py-6 scroll-mt-24">
+    <section
+      id="how-it-works"
+      className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-10 py-6 scroll-mt-20"
+    >
       <div className="rounded-[18px] bg-[#F4F7FB] px-5 py-11 sm:px-10 md:px-14 md:py-20">
         <div className="mx-auto max-w-[680px] text-center">
           <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-[#946F29]">
@@ -20,44 +22,37 @@ export function ProcessSection({ onStartQuote }: ProcessSectionProps) {
           </h2>
           <p className="mt-4 text-[15px] leading-[1.55] text-[#465A73]">
             Skip endless call centers and confusing plan jargon. Here is how comparing
-            coverage works with Meridian Coverage Group LLC.
+            coverage works with Meridian Coverage Group.
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-          {PROCESS_STEPS.map((step, index) => (
-            <motion.article
+        {/* Crisp static cards & icons — zero scroll stutter */}
+        <div className="mt-11 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+          {PROCESS_STEPS.map((step) => (
+            <article
               key={step.number}
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.35 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.09,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="flex flex-col rounded-[14px] border border-[#DCE6F2] bg-white p-6 sm:p-8 shadow-[0_2px_10px_rgba(15,50,92,0.03)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_-16px_rgba(15,50,92,0.18)]"
+              className="flex flex-col rounded-[14px] border border-[#DCE6F2] bg-white p-6 sm:p-8 shadow-[0_2px_10px_rgba(15,50,92,0.03)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-16px_rgba(15,50,92,0.16)]"
             >
-              <div className="mb-7 flex h-[88px] items-center justify-center">
-                <ProcessStepIcon icon={step.icon} index={index} />
+              <div className="mb-6 flex h-[84px] items-center justify-center rounded-[12px] bg-[#F4F7FB] border border-[#E7EEF6]">
+                <ProcessStepIcon icon={step.icon} />
               </div>
 
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0F325C] ring-2 ring-[#C69E52]/40 text-[14px] font-semibold text-white">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0F325C] ring-2 ring-[#C69E52]/45 text-[14px] font-semibold text-white">
                 {step.number}
               </span>
 
-              <h3 className="mt-4 editorial-serif text-[28px] leading-[1.12] text-[#0F2D54]">
+              <h3 className="mt-4 editorial-serif text-[27px] sm:text-[28px] leading-[1.12] text-[#0F2D54]">
                 {step.title}
               </h3>
 
               <p className="mt-3 text-[14.5px] leading-[1.56] text-[#465A73]">
                 {step.description}
               </p>
-            </motion.article>
+            </article>
           ))}
         </div>
 
-        <div className="mt-11 flex justify-center">
+        <div className="mt-10 flex justify-center">
           <button
             type="button"
             onClick={onStartQuote}
