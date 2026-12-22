@@ -69,12 +69,7 @@ export function HeroSection({ onSelectInterest, onSeeHowItWorks }: HeroSectionPr
               transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
               className="relative z-10 px-5 pt-6 pb-4 sm:px-9 sm:pt-9 sm:pb-6 lg:col-span-5 lg:py-14 lg:pr-6"
             >
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#E5D4AF] bg-[#FBF6EB] px-3 py-1 text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.09em] text-[#8A6520]">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#C69E52]" />
-                Independent Brokerage
-              </span>
-
-              <h1 className="mt-3.5 sm:mt-5 editorial-serif text-[32px] min-[390px]:text-[36px] sm:text-[48px] xl:text-[58px] font-normal leading-[1.06] text-[#0F2D54]">
+              <h1 className="editorial-serif text-[32px] min-[390px]:text-[36px] sm:text-[48px] xl:text-[58px] font-normal leading-[1.06] text-[#0F2D54]">
                 Clear coverage for{' '}
                 <span className="relative inline-block italic text-[#1D63B8] pr-1">
                   every chapter

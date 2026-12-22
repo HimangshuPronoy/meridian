@@ -20,7 +20,7 @@ export function QuoteLandingPage({
   preselectedInterest,
   selectionNonce,
   headline = 'Get your free insurance options in 60 seconds.',
-  subheadline = 'Compare health insurance, private options, life, dental, and vision with a licensed Meridian Coverage Group representative.',
+  subheadline = 'Compare health insurance, life, dental, and vision with a licensed Meridian Coverage Group representative.',
   onNavigate,
 }: QuoteLandingPageProps) {
   return (

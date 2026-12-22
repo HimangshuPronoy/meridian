@@ -61,9 +61,17 @@ export async function submitLeadToCrm(payload: LeadPayload): Promise<LeadSubmiss
 
   if (webhookUrl && webhookUrl.trim().length > 0) {
     try {
-      const response = await fetch(webhookUrl.trim(), {
+      const targetUrl = webhookUrl.trim();
+      const isGoogleAppsScript = targetUrl.includes('script.google.com');
+      const response = await fetch(targetUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        // Google Apps Script Web Apps do not answer CORS preflight OPTIONS requests,
+        // so text/plain lets browsers POST a JSON body straight to a Google Sheet.
+        headers: {
+          'Content-Type': isGoogleAppsScript
+            ? 'text/plain;charset=utf-8'
+            : 'application/json',
+        },
         body: JSON.stringify({
           referenceId,
           ...payload,
