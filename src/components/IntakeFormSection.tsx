@@ -280,30 +280,7 @@ export function IntakeFormSection({
                   will text or reach out shortly to go over your options.
                 </p>
 
-                <div className="mt-7 w-full max-w-[460px] rounded-[12px] border border-[#DCE6F2] bg-[#F4F7FB] p-4 text-left text-[13px] sm:text-[13.5px] text-[#314761] space-y-2.5">
-                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
-                    <span className="text-[#64778F]">Reference ID</span>
-                    <span className="font-semibold text-[#0F2D54] tabular-nums">
-                      {result.referenceId}
-                    </span>
-                  </div>
-                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
-                    <span className="text-[#64778F]">Consent timestamp</span>
-                    <span className="font-medium text-[#0F2D54] tabular-nums break-words">
-                      {new Date(result.consentTimestampIso).toLocaleString()}
-                    </span>
-                  </div>
-                  <div className="flex flex-col sm:flex-row sm:justify-between gap-0.5 sm:gap-2">
-                    <span className="text-[#64778F]">CRM / Sheet routing</span>
-                    <span className="font-medium text-[#1D63B8]">
-                      {result.deliveredToWebhook
-                        ? 'Delivered successfully'
-                        : 'Ready (connect VITE_CRM_WEBHOOK_URL)'}
-                    </span>
-                  </div>
-                </div>
-
-                <p className="mt-4 max-w-[440px] text-[12.5px] text-[#64778F]">
+                <p className="mt-5 max-w-[440px] text-[12.5px] text-[#64778F]">
                   Submitting this form does not bind or guarantee coverage. You can reply{' '}
                   <strong>STOP</strong> at any time to opt out of texts.
                 </p>
