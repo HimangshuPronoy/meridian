@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ChevronRight, ShieldCheck, HeartHandshake, Smile, Layers } from 'lucide-react';
+import { ChevronRight, ShieldCheck, Smile, Layers } from 'lucide-react';
 import heroImg from '../assets/meridian-hero.jpg';
 import { MeridianArc } from './MeridianBrand';
 import { HeroRibbon } from './AnimatedRibbons';
@@ -11,8 +11,7 @@ const QUICK_OPTIONS: {
   Icon: typeof ShieldCheck;
 }[] = [
   { id: 'aca-health', label: 'Health Insurance', Icon: ShieldCheck },
-  { id: 'private-health', label: 'Private Health', Icon: HeartHandshake },
-  { id: 'life', label: 'Life Coverage', Icon: Layers },
+  { id: 'life', label: 'Life', Icon: Layers },
   { id: 'dental-vision', label: 'Dental & Vision', Icon: Smile },
 ];
 
@@ -133,13 +132,15 @@ export function HeroSection({ onSelectInterest, onSeeHowItWorks }: HeroSectionPr
                 Which coverage fits your household?
               </p>
 
-              <div className="grid grid-cols-2 gap-2 lg:grid-cols-4 xl:flex xl:flex-nowrap xl:items-center xl:gap-2.5">
-                {QUICK_OPTIONS.map(({ id, label, Icon }) => (
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:flex xl:flex-nowrap xl:items-center xl:gap-2.5">
+                {QUICK_OPTIONS.map(({ id, label, Icon }, idx) => (
                   <button
                     key={id}
                     type="button"
                     onClick={() => onSelectInterest(id)}
-                    className="group flex w-full min-w-0 min-h-[44px] items-center justify-between gap-1.5 rounded-[9px] border border-[#DCE6F2] bg-[#F8FAFD] px-2.5 py-2 text-[12.5px] min-[390px]:text-[13px] sm:px-3.5 sm:text-[14px] font-medium text-[#10243E] transition-all hover:border-[#1D63B8] hover:bg-[#EEF5FC] active:bg-[#E3EEF9] xl:w-auto xl:px-3.5 xl:gap-2.5"
+                    className={`group flex w-full min-w-0 min-h-[44px] items-center justify-between gap-1.5 rounded-[9px] border border-[#DCE6F2] bg-[#F8FAFD] px-3 py-2 text-[13px] sm:px-3.5 sm:text-[14px] font-medium text-[#10243E] transition-all hover:border-[#1D63B8] hover:bg-[#EEF5FC] active:bg-[#E3EEF9] xl:w-auto xl:px-4 xl:gap-2.5 ${
+                      idx === 0 ? 'col-span-2 sm:col-span-1' : ''
+                    }`}
                   >
                     <span className="flex min-w-0 items-center gap-1.5 sm:gap-2">
                       <Icon
