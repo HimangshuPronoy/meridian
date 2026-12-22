@@ -31,6 +31,9 @@ export interface LeadSubmissionResult {
   errorMessage?: string;
 }
 
+const DEFAULT_SHEETS_WEBHOOK_URL =
+  'https://script.google.com/macros/s/AKfycbyAHGqunMPA3oR3MRLJXGUtvLFObjbAyG44VrMTKUmCgD6JCClbM57E7ecEqtbpabkv/exec';
+
 export const CONSENT_COPY =
   'I agree to get calls and texts from Meridian Coverage Group LLC about health, life, dental, or vision options. Msg & data rates may apply. Reply STOP to opt out.';
 
@@ -49,68 +52,56 @@ export function collectAttribution() {
 }
 
 /**
- * Posts lead + TCPA consent record directly to the configured CRM endpoint
- * (set VITE_CRM_WEBHOOK_URL in .env to route straight into GoHighLevel, HubSpot,
- * Salesforce, Zapier, Make, or your private backend API).
+ * Posts lead + TCPA consent record directly to the configured CRM or Google Sheets
+ * webhook endpoint. Defaults to the Meridian Coverage Group Google Apps Script Web App;
+ * set VITE_CRM_WEBHOOK_URL in .env to override with another CRM endpoint.
  *
  * No leads are ever stored in public browser state or displayed publicly.
  */
 export async function submitLeadToCrm(payload: LeadPayload): Promise<LeadSubmissionResult> {
-  const webhookUrl = import.meta.env.VITE_CRM_WEBHOOK_URL as string | undefined;
+  const envUrl = import.meta.env.VITE_CRM_WEBHOOK_URL as string | undefined;
+  const targetUrl = (envUrl && envUrl.trim().length > 0 ? envUrl : DEFAULT_SHEETS_WEBHOOK_URL).trim();
   const referenceId = `MCG-${Date.now().toString(36).toUpperCase().slice(-6)}`;
 
-  if (webhookUrl && webhookUrl.trim().length > 0) {
-    try {
-      const targetUrl = webhookUrl.trim();
-      const isGoogleAppsScript = targetUrl.includes('script.google.com');
-      const response = await fetch(targetUrl, {
-        method: 'POST',
-        // Google Apps Script Web Apps do not answer CORS preflight OPTIONS requests,
-        // so text/plain lets browsers POST a JSON body straight to a Google Sheet.
-        headers: {
-          'Content-Type': isGoogleAppsScript
-            ? 'text/plain;charset=utf-8'
-            : 'application/json',
-        },
-        body: JSON.stringify({
-          referenceId,
-          ...payload,
-        }),
-      });
-      if (!response.ok) {
-        return {
-          ok: false,
-          referenceId,
-          deliveredToWebhook: false,
-          consentTimestampIso: payload.consentTimestampIso,
-          errorMessage: 'We could not reach our intake server right now. Please try again shortly.',
-        };
-      }
-      return {
-        ok: true,
+  try {
+    const isGoogleAppsScript = targetUrl.includes('script.google.com');
+    const response = await fetch(targetUrl, {
+      method: 'POST',
+      redirect: 'follow',
+      // Google Apps Script Web Apps do not answer CORS preflight OPTIONS requests,
+      // so text/plain lets browsers POST a JSON body straight to a Google Sheet.
+      headers: {
+        'Content-Type': isGoogleAppsScript
+          ? 'text/plain;charset=utf-8'
+          : 'application/json',
+      },
+      body: JSON.stringify({
         referenceId,
-        deliveredToWebhook: true,
-        consentTimestampIso: payload.consentTimestampIso,
-      };
-    } catch {
+        ...payload,
+      }),
+    });
+    if (!response.ok) {
       return {
         ok: false,
         referenceId,
         deliveredToWebhook: false,
         consentTimestampIso: payload.consentTimestampIso,
-        errorMessage: 'Network issue while sending your request. Please check your connection and retry.',
+        errorMessage: 'We could not reach our intake server right now. Please try again shortly.',
       };
     }
+    return {
+      ok: true,
+      referenceId,
+      deliveredToWebhook: true,
+      consentTimestampIso: payload.consentTimestampIso,
+    };
+  } catch {
+    return {
+      ok: false,
+      referenceId,
+      deliveredToWebhook: false,
+      consentTimestampIso: payload.consentTimestampIso,
+      errorMessage: 'Network issue while sending your request. Please check your connection and retry.',
+    };
   }
-
-  // Demo mode when no CRM webhook URL is configured yet:
-  // wait briefly to simulate network delivery without persisting PII in client storage.
-  await new Promise((resolve) => setTimeout(resolve, 650));
-
-  return {
-    ok: true,
-    referenceId,
-    deliveredToWebhook: false,
-    consentTimestampIso: payload.consentTimestampIso,
-  };
 }
