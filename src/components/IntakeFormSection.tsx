@@ -66,8 +66,17 @@ export function IntakeFormSection({
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<LeadSubmissionResult | null>(null);
 
-  const cardRef = useRef<HTMLDivElement>(null);
+  const formAreaRef = useRef<HTMLDivElement>(null);
   const errorRef = useRef<HTMLDivElement>(null);
+
+  const ensureFormTopVisible = (force = false) => {
+    const el = formAreaRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    if (force || rect.top < 84 || rect.top > window.innerHeight - 140) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
   useEffect(() => {
     if (preselectedInterest) {
@@ -107,7 +116,8 @@ export function IntakeFormSection({
       return;
     }
     setStep(2);
-    cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Keep the user right inside the form instead of jumping back up to the intro rail
+    requestAnimationFrame(() => ensureFormTopVisible(false));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -166,7 +176,7 @@ export function IntakeFormSection({
 
     setResult(res);
     onSubmittedChange?.(true);
-    cardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    requestAnimationFrame(() => ensureFormTopVisible(true));
   };
 
   const resetForm = () => {
@@ -188,7 +198,6 @@ export function IntakeFormSection({
   return (
     <section
       id="get-quotes"
-      ref={cardRef}
       className={
         standalone
           ? 'mx-auto max-w-[1140px] px-4 sm:px-6 lg:px-8 pt-2 pb-8 scroll-mt-16'
@@ -275,7 +284,10 @@ export function IntakeFormSection({
           </div>
 
           {/* Right Form Area */}
-          <div className="px-4 py-7 sm:px-10 sm:py-10 lg:col-span-8 lg:px-12 lg:py-12">
+          <div
+            ref={formAreaRef}
+            className="px-4 py-7 sm:px-10 sm:py-10 lg:col-span-8 lg:px-12 lg:py-12 scroll-mt-24"
+          >
             {result ? (
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
