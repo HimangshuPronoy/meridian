@@ -27,14 +27,14 @@ export function QuoteLandingPage({
     <div className="flex min-h-screen flex-col bg-[#F4F7FB]">
       {/* Minimal Header (no distracting nav tabs) */}
       <header className="border-b border-[#DCE6F2] bg-white">
-        <div className="mx-auto flex h-[66px] sm:h-[74px] max-w-[1140px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-[72px] sm:h-[82px] max-w-[1140px] items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <button
             type="button"
             onClick={() => onNavigate('home', 'coverage')}
             aria-label="Meridian Coverage Group home"
             className="shrink-0"
           >
-            <MeridianLogo compact />
+            <MeridianLogo header />
           </button>
 
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6F2] bg-[#F4F7FB] px-3 py-1.5 text-[12px] font-semibold text-[#0F2D54]">
