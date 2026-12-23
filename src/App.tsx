@@ -13,6 +13,7 @@ import { ClosingCtaSection } from './components/ClosingCtaSection';
 import { LegalPages } from './components/LegalPages';
 import { Footer } from './components/Footer';
 import { QuoteLandingPage } from './components/QuoteLandingPage';
+import { FloatingCallButton } from './components/FloatingCallButton';
 import type { CoverageInterest } from './data/siteData';
 
 type AppRoute =
@@ -262,6 +263,9 @@ export default function App() {
         )}
 
         <Footer onNavigate={navigate} />
+
+        {/* Persistent Floating Call Button */}
+        <FloatingCallButton liftForMobileBar={showMobileBar} />
 
         {/* Mobile Sticky Bottom CTA Bar */}
         <AnimatePresence>

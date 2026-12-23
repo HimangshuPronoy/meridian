@@ -1,6 +1,7 @@
 import { ShieldCheck, Lock, Clock } from 'lucide-react';
 import { MeridianLogo } from './MeridianBrand';
 import { IntakeFormSection } from './IntakeFormSection';
+import { FloatingCallButton } from './FloatingCallButton';
 import type { PageView } from './Header';
 import type { CoverageInterest } from '../data/siteData';
 
@@ -116,6 +117,8 @@ export function QuoteLandingPage({
           </div>
         </div>
       </footer>
+
+      <FloatingCallButton />
     </div>
   );
 }
