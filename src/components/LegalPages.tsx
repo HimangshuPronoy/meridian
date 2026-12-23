@@ -2,11 +2,13 @@ import {
   ArrowLeft,
   Shield,
   FileText,
-  Printer,
   Lock,
   MessageSquareOff,
   ShieldCheck,
   ChevronRight,
+  Phone,
+  Mail,
+  MapPin,
 } from 'lucide-react';
 import type { PageView } from './Header';
 
@@ -23,6 +25,12 @@ interface LegalSectionItem {
   body: React.ReactNode;
 }
 
+const CONTACT_EMAIL = 'meridiancoveragegroup@gmail.com';
+const CONTACT_PHONE_DISPLAY = '(773) 647-6575';
+const CONTACT_PHONE_HREF = 'tel:+17736476575';
+const AGENCY_LICENSE = 'L139720';
+const AGENCY_ADDRESS = '4230 NW 107th Ave, Apt 3501, Doral, FL 33178';
+
 const PRIVACY_SECTIONS: LegalSectionItem[] = [
   {
     id: 'privacy-collect',
@@ -30,10 +38,11 @@ const PRIVACY_SECTIONS: LegalSectionItem[] = [
     title: 'Information We Collect',
     body: (
       <p>
-        First name, last name, phone number, state, ZIP code, household size, annual
+        We collect the following information when you submit a quote or contact form:
+        first name, last name, phone number, state, ZIP code, household size, annual
         household income range (Under $15k, $15k–$30k, $30k–$50k, $50k–$75k, $75k–$100k,
         or $100k+), TCPA/SMS opt-in status and timestamp, and basic technical/attribution
-        data (referring URL, UTM parameters, IP address, browser/device type,
+        data (referring URL, UTM parameters, IP address, browser/device type, and
         security/analytics logs).
       </p>
     ),
@@ -44,7 +53,8 @@ const PRIVACY_SECTIONS: LegalSectionItem[] = [
     title: 'How We Use Your Information',
     body: (
       <p>
-        Connect you with a representative for ACA health, life, dental, or vision options;
+        We use your information to connect you with a licensed representative for health
+        insurance (Marketplace and private options), life, dental, or vision coverage;
         send authorized SMS/text messages or phone calls; route leads into our CRM with
         consent records; keep submissions stored privately; prevent spam/fraud; and
         maintain site reliability.
@@ -56,12 +66,21 @@ const PRIVACY_SECTIONS: LegalSectionItem[] = [
     label: 'How We Share It',
     title: 'How We Share Information',
     body: (
-      <p>
-        We do not sell personal information as a data broker. We may share data with
-        service providers (such as our CRM, SMS/telephony, hosting, and secure storage
-        vendors) and authorized partners or carriers as needed to respond to your request
-        or comply with law.
-      </p>
+      <div className="space-y-3.5">
+        <p>
+          We do not sell personal information to third parties or data brokers. We may
+          share data strictly with service providers (such as our CRM, SMS/telephony,
+          hosting, and secure storage vendors) and authorized insurance carriers as needed
+          to respond to your request or comply with the law.
+        </p>
+        <p>
+          No mobile information will be shared with third parties or affiliates for
+          marketing or promotional purposes. Information sharing to subcontractors in
+          support services, such as customer service, is permitted. All other use case
+          categories exclude text messaging originator opt-in data and consent; this
+          information will not be shared with any third parties.
+        </p>
+      </div>
     ),
   },
   {
@@ -70,8 +89,19 @@ const PRIVACY_SECTIONS: LegalSectionItem[] = [
     title: 'SMS / Text Messaging & Opt-Out',
     body: (
       <p>
-        Reply <strong>STOP</strong> to opt out anytime or <strong>HELP</strong> for help.
-        Message and data rates may apply.
+        If you opt in to receive text messages from Meridian Coverage Group LLC, message
+        frequency varies based on your inquiry and policy servicing needs. Message and
+        data rates may apply. You can opt out of receiving text messages at any time by
+        replying <strong>STOP</strong> to any message. You will receive one confirmation
+        message, and no further texts will be sent. Reply <strong>HELP</strong> for
+        assistance or contact{' '}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="font-semibold text-[#1D63B8] hover:underline"
+        >
+          {CONTACT_EMAIL}
+        </a>
+        .
       </p>
     ),
   },
@@ -83,8 +113,14 @@ const PRIVACY_SECTIONS: LegalSectionItem[] = [
       <p>
         Submissions are stored privately with encryption in transit, restricted access,
         and retention only as needed for inquiries, consent/audit logs, or legal
-        obligations. To request access, correction, or deletion, contact us via the
-        site&apos;s contact details and include the phone number submitted.
+        obligations. To request access, correction, or deletion of your information, email{' '}
+        <a
+          href={`mailto:${CONTACT_EMAIL}`}
+          className="font-semibold text-[#1D63B8] hover:underline"
+        >
+          {CONTACT_EMAIL}
+        </a>{' '}
+        and include the phone number you submitted so we can locate your record.
       </p>
     ),
   },
@@ -97,9 +133,10 @@ const TERMS_SECTIONS: LegalSectionItem[] = [
     title: 'Scope of Services',
     body: (
       <p>
-        General information and intake tools for ACA health, life, dental, and vision
-        coverage. Form submission does not guarantee coverage, subsidy eligibility,
-        pricing, or binding.
+        This website provides general information and intake tools for health insurance
+        (Marketplace and private options), life, dental, and vision coverage. Submitting a
+        form does not guarantee coverage, subsidy eligibility, pricing, or binding of any
+        policy.
       </p>
     ),
   },
@@ -109,24 +146,53 @@ const TERMS_SECTIONS: LegalSectionItem[] = [
     title: 'Licensing & Brokerage Disclosures',
     body: (
       <p>
-        Meridian Coverage Group LLC operates as an independent insurance brokerage.
-        Insurance services and outreach are provided by licensed representatives where
-        required by law, and plan availability, benefits, and subsidies depend on your
-        state, eligibility, and underwriting rules. Agency NPN, carrier appointments, and
-        state-specific disclosures will be updated here as finalized.
+        Meridian Coverage Group LLC (Florida Agency License #: {AGENCY_LICENSE}) operates
+        as an independent insurance brokerage. Insurance services and outreach are
+        provided by licensed representatives where required by law. Plan availability,
+        benefits, rates, and subsidy eligibility depend on your state, eligibility, and
+        carrier underwriting rules.
       </p>
     ),
   },
   {
     id: 'terms-comms',
     label: 'Communications',
-    title: 'Communications & Consent',
+    title: 'Communications & SMS Program Terms',
     body: (
-      <p>
-        Checking the opt-in box confirms agreement to receive calls, texts, and
-        prerecorded messages from Meridian Coverage Group LLC about your inquiry, subject
-        to carrier rates and STOP/HELP controls.
-      </p>
+      <div className="space-y-3">
+        <p>
+          By checking the optional opt-in box on our forms, you agree to receive
+          conversational and policy-service calls and SMS/text messages from Meridian
+          Coverage Group LLC regarding your quote inquiry, coverage options, enrollment
+          updates, and appointment reminders. Consent is not a condition of purchase.
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 text-[#314761]">
+          <li>Message frequency varies.</li>
+          <li>Message and data rates may apply.</li>
+          <li>
+            Reply <strong>STOP</strong> at any time to opt out (you will receive one
+            confirmation message).
+          </li>
+          <li>
+            Reply <strong>HELP</strong> for help, or contact us at{' '}
+            <a
+              href={CONTACT_PHONE_HREF}
+              className="font-semibold text-[#1D63B8] hover:underline whitespace-nowrap"
+            >
+              {CONTACT_PHONE_DISPLAY}
+            </a>{' '}
+            or{' '}
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="font-semibold text-[#1D63B8] hover:underline"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            .
+          </li>
+          <li>Wireless carriers are not liable for delayed or undelivered messages.</li>
+        </ul>
+      </div>
     ),
   },
   {
@@ -135,8 +201,8 @@ const TERMS_SECTIONS: LegalSectionItem[] = [
     title: 'Accuracy & Acceptable Use',
     body: (
       <p>
-        Provide accurate information and do not use bots, scripts, or unlawful
-        submissions.
+        You agree to provide accurate information and not to use bots, automated scripts,
+        or unlawful submissions on this site.
       </p>
     ),
   },
@@ -168,8 +234,8 @@ const TERMS_SECTIONS: LegalSectionItem[] = [
     title: 'Updates',
     body: (
       <p>
-        Terms may be updated by posting a new effective date on this tab; continued use
-        means acceptance.
+        These Terms may be updated at any time by posting a new effective date on this
+        page. Continued use of the site constitutes acceptance of the updated Terms.
       </p>
     ),
   },
@@ -186,8 +252,8 @@ export function LegalPages({ activeTab, onSwitchTab, onBackHome }: LegalPageProp
 
   return (
     <main className="mx-auto max-w-[920px] px-4 sm:px-8 py-8 sm:py-12 md:py-14">
-      {/* Top Toolbar: cleanly separated left & right on desktop, stacked on mobile */}
-      <div className="mb-6 sm:mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between print:hidden">
+      {/* Top Toolbar */}
+      <div className="mb-6 sm:mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <button
           type="button"
           onClick={() => onBackHome('home', 'coverage')}
@@ -235,25 +301,10 @@ export function LegalPages({ activeTab, onSwitchTab, onBackHome }: LegalPageProp
       </div>
 
       {/* Document Card */}
-      <article className="overflow-hidden rounded-[18px] border border-[#DCE6F2] border-t-[3px] border-t-[#C69E52] bg-white shadow-[0_14px_40px_-24px_rgba(15,50,92,0.18)] print:border-0 print:shadow-none">
+      <article className="overflow-hidden rounded-[18px] border border-[#DCE6F2] border-t-[3px] border-t-[#C69E52] bg-white shadow-[0_14px_40px_-24px_rgba(15,50,92,0.18)]">
         {/* Document Header */}
         <div className="bg-[#F8FAFD] border-b border-[#E7EEF6] px-5 py-7 sm:px-10 sm:py-9 md:px-12">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="inline-flex items-center gap-2 text-[11.5px] sm:text-[12px] font-semibold uppercase tracking-[0.11em] text-[#946F29]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#C69E52]" />
-              Effective Date: December 20, 2026
-            </p>
-            <button
-              type="button"
-              onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-[7px] border border-[#DCE6F2] bg-white px-3 py-1.5 text-[12.5px] font-semibold text-[#314761] transition-colors hover:border-[#1D63B8] hover:text-[#1D63B8] print:hidden"
-            >
-              <Printer className="h-3.5 w-3.5" />
-              <span>Print / Save PDF</span>
-            </button>
-          </div>
-
-          <h1 className="mt-3 editorial-serif text-[36px] sm:text-[46px] font-normal leading-[1.08] text-[#0F2D54]">
+          <h1 className="editorial-serif text-[36px] sm:text-[46px] font-normal leading-[1.08] text-[#0F2D54]">
             {isPrivacy ? 'Privacy Policy' : 'Terms of Service'}
           </h1>
 
@@ -293,7 +344,7 @@ export function LegalPages({ activeTab, onSwitchTab, onBackHome }: LegalPageProp
           )}
 
           {/* Quick Jump Pills */}
-          <div className="mt-6 flex flex-wrap items-center gap-2 print:hidden">
+          <div className="mt-6 flex flex-wrap items-center gap-2">
             <span className="text-[12px] font-semibold uppercase tracking-[0.06em] text-[#64778F] mr-1">
               Jump to:
             </span>
@@ -335,23 +386,61 @@ export function LegalPages({ activeTab, onSwitchTab, onBackHome }: LegalPageProp
           ))}
         </div>
 
-        {/* Subtle Contact Footer Note Inside Card */}
-        <div className="border-t border-[#E7EEF6] bg-[#F8FAFD] px-5 py-5 sm:px-10 md:px-12 text-[13.5px] text-[#465A73]">
-          Questions about this {isPrivacy ? 'Privacy Policy' : 'document'}? Contact{' '}
-          <a
-            href="mailto:support@meridiancoveragegroup.com"
-            className="font-semibold text-[#1D63B8] hover:underline"
-          >
-            support@meridiancoveragegroup.com
-          </a>
-          {isPrivacy && ' and include the phone number submitted so we can locate your record.'}
+        {/* Contact Information + Small Bottom Effective Date */}
+        <div className="border-t border-[#E7EEF6] bg-[#F8FAFD] px-5 py-6 sm:px-10 md:px-12">
+          <h2 className="editorial-serif text-[22px] text-[#0F2D54]">
+            Contact Information
+          </h2>
+          <div className="mt-2.5 space-y-1.5 text-[14px] text-[#314761]">
+            <p className="font-semibold text-[#0F2D54]">Meridian Coverage Group LLC</p>
+            <p>Florida Agency License #: {AGENCY_LICENSE}</p>
+            <p className="flex items-start gap-2">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#1D63B8]" />
+              <span>Address: {AGENCY_ADDRESS}</span>
+            </p>
+            <p className="flex items-center gap-2">
+              <Phone className="h-4 w-4 shrink-0 text-[#1D63B8]" />
+              <span>
+                Phone:{' '}
+                <a
+                  href={CONTACT_PHONE_HREF}
+                  className="font-semibold text-[#1D63B8] hover:underline"
+                >
+                  {CONTACT_PHONE_DISPLAY}
+                </a>
+              </span>
+            </p>
+            <p className="flex items-center gap-2">
+              <Mail className="h-4 w-4 shrink-0 text-[#1D63B8]" />
+              <span>
+                Email:{' '}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-semibold text-[#1D63B8] hover:underline break-all"
+                >
+                  {CONTACT_EMAIL}
+                </a>
+              </span>
+            </p>
+          </div>
+
+          <p className="mt-5 pt-4 border-t border-[#E7EEF6] text-[12px] text-[#64778F]">
+            Effective Date: December 22, 2026
+          </p>
         </div>
       </article>
 
       {/* Bottom quick return CTA */}
-      <div className="mt-8 flex flex-col gap-3 rounded-[14px] border border-[#DCE6F2] bg-[#F4F7FB] p-5 sm:flex-row sm:items-center sm:justify-between print:hidden">
+      <div className="mt-8 flex flex-col gap-3 rounded-[14px] border border-[#DCE6F2] bg-[#F4F7FB] p-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-[14.5px] font-medium text-[#314761]">
-          Ready to check health insurance, private, life, dental, or vision options?
+          Ready to check options — or speak with a licensed representative at{' '}
+          <a
+            href={CONTACT_PHONE_HREF}
+            className="font-semibold text-[#1D63B8] hover:underline whitespace-nowrap"
+          >
+            {CONTACT_PHONE_DISPLAY}
+          </a>
+          ?
         </p>
         <button
           type="button"

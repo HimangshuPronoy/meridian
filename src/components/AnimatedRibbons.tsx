@@ -3,104 +3,65 @@ import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 /**
  * Meridian dual-thread hero ribbon (Royal Blue primary + delicate Antique Gold echo).
- * Sweeps cleanly across the top header boundary and the seam between the left copy
- * column and right living-room photo — keeping all faces completely unobstructed.
+ * Stays cleanly below the header edge inside the hero card so it never crosses nav tabs.
  */
 export function HeroRibbon() {
   const { scrollY } = useScroll();
   const smoothScrollY = useSpring(scrollY, { stiffness: 120, damping: 24, mass: 0.4 });
-  const driftY = useTransform(smoothScrollY, [0, 700], [0, 24]);
-  const topOverlayOpacity = useTransform(scrollY, [0, 44], [1, 0]);
+  const driftY = useTransform(smoothScrollY, [0, 700], [0, 18]);
 
-  // Sweeps from above header (x=545, y=-90) -> graceful meridian loop straddling the split seam
-  // -> curves down through empty sunlit window/wall left of sofa (x=580..625, y=140..360)
-  // -> flows along the bottom cream rug behind the floating bar!
+  // Starts strictly at y=-4 (clipped flush under the top edge of the hero card, well below header),
+  // curls a refined loop inside the bright sunlit living-room wall left of the sofa,
+  // and tucks cleanly behind the bottom quick-select bar!
   const bluePath = [
-    'M 548 -90',
-    'C 582 -26 626 14 668 10',
-    'C 708 6 704 -32 666 -26',
-    'C 626 -20 578 52 586 142',
-    'C 594 226 622 292 612 372',
-    'C 602 448 532 486 436 502',
-    'C 320 520 218 526 122 544',
+    'M 612 -4',
+    'C 620 42 648 76 680 70',
+    'C 708 64 704 28 672 34',
+    'C 634 42 586 102 592 184',
+    'C 598 258 622 318 612 390',
+    'C 602 458 532 492 436 508',
+    'C 320 526 218 532 122 548',
   ].join(' ');
 
   const goldPath = [
-    'M 556 -90',
-    'C 590 -24 634 18 676 14',
-    'C 716 10 712 -24 674 -18',
-    'C 634 -12 588 60 595 148',
-    'C 602 232 630 296 620 376',
-    'C 610 456 540 494 446 510',
+    'M 620 -4',
+    'C 628 44 656 80 688 74',
+    'C 716 68 712 34 680 40',
+    'C 642 48 596 108 601 190',
+    'C 606 264 630 322 620 394',
+    'C 610 464 540 500 446 516',
   ].join(' ');
 
   return (
-    <>
-      <motion.svg
-        viewBox="0 -84 1280 680"
-        fill="none"
-        preserveAspectRatio="xMidYMin slice"
-        aria-hidden="true"
-        style={{ y: driftY }}
-        className="pointer-events-none absolute inset-x-0 -top-[84px] z-[15] hidden h-[calc(100%+84px)] w-full overflow-visible lg:block"
-      >
-        <motion.path
-          d={goldPath}
-          stroke="#C69E52"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeOpacity="0.65"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.0, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <motion.path
-          d={bluePath}
-          stroke="#1D63B8"
-          strokeWidth="4.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </motion.svg>
-
-      {/* Upper clipped layer crossing header boundary at scrollY=0, fading on scroll */}
-      <motion.svg
-        viewBox="0 -84 1280 680"
-        fill="none"
-        preserveAspectRatio="xMidYMin slice"
-        aria-hidden="true"
-        style={{
-          y: driftY,
-          opacity: topOverlayOpacity,
-          clipPath: 'inset(0 0 calc(100% - 84px) 0)',
-        }}
-        className="pointer-events-none absolute inset-x-0 -top-[84px] z-[42] hidden h-[calc(100%+84px)] w-full overflow-visible lg:block"
-      >
-        <motion.path
-          d={goldPath}
-          stroke="#C69E52"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeOpacity="0.65"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2.0, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-        />
-        <motion.path
-          d={bluePath}
-          stroke="#1D63B8"
-          strokeWidth="4.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 1.85, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-        />
-      </motion.svg>
-    </>
+    <motion.svg
+      viewBox="0 0 1280 596"
+      fill="none"
+      preserveAspectRatio="xMidYMin slice"
+      aria-hidden="true"
+      style={{ y: driftY }}
+      className="pointer-events-none absolute inset-0 z-[12] hidden h-full w-full lg:block"
+    >
+      <motion.path
+        d={goldPath}
+        stroke="#C69E52"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeOpacity="0.65"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 1.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+      />
+      <motion.path
+        d={bluePath}
+        stroke="#1D63B8"
+        strokeWidth="4.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        initial={{ pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 1.75, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </motion.svg>
   );
 }
 

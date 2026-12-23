@@ -43,7 +43,7 @@ export function ClosingCtaSection({ onStartQuote }: ClosingCtaSectionProps) {
               your health insurance, private, life, dental, or vision options.
             </p>
 
-            <div className="mt-7">
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
               <button
                 type="button"
                 onClick={onStartQuote}
@@ -55,6 +55,15 @@ export function ClosingCtaSection({ onStartQuote }: ClosingCtaSectionProps) {
                   strokeWidth={2.4}
                 />
               </button>
+              <a
+                href="tel:+17736476575"
+                className="text-center sm:text-left text-[14.5px] font-medium text-[#314761] hover:text-[#1D63B8]"
+              >
+                or speak with a licensed representative —{' '}
+                <strong className="font-semibold text-[#0F2D54] underline decoration-[#C69E52]/80 underline-offset-4 whitespace-nowrap">
+                  (773) 647-6575
+                </strong>
+              </a>
             </div>
           </motion.div>
 

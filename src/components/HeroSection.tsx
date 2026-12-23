@@ -27,11 +27,10 @@ export function HeroSection({ onSelectInterest, onSeeHowItWorks }: HeroSectionPr
       className="relative mx-auto max-w-[1360px] px-3.5 sm:px-8 lg:px-10 pt-2 sm:pt-3 pb-3 sm:pb-4 scroll-mt-24"
     >
       <div className="relative">
-        {/* Desktop dual blue + antique-gold meridian ribbon straddling header & split hero */}
-        <HeroRibbon />
-
-        {/* Asymmetric editorial hero card */}
+        {/* Asymmetric editorial hero card (overflow-hidden keeps ribbon strictly below the header!) */}
         <div className="relative overflow-hidden rounded-[18px] sm:rounded-[20px] border border-[#DCE6F2] bg-[#F4F7FB]">
+          {/* Desktop dual blue + antique-gold meridian ribbon clipped cleanly under header */}
+          <HeroRibbon />
           {/* Subtle animated meridian accent curve on mobile/tablet */}
           <svg
             viewBox="0 0 420 26"

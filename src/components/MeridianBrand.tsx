@@ -9,18 +9,24 @@ import markWhite from '../assets/meridian-mark-white.png';
  */
 export function MeridianLogo({
   compact = false,
+  header = false,
   light = false,
 }: {
   compact?: boolean;
+  header?: boolean;
   light?: boolean;
 }) {
+  const sizeClass = header
+    ? 'h-[44px] sm:h-[52px] lg:h-[58px]'
+    : compact
+    ? 'h-[40px] sm:h-[46px]'
+    : 'h-[48px] sm:h-[52px]';
+
   return (
     <img
       src={light ? lockupWhite : lockupNavy}
       alt="Meridian Coverage Group"
-      className={`block w-auto select-none ${
-        compact ? 'h-[36px] sm:h-[44px]' : 'h-[44px] sm:h-[48px]'
-      }`}
+      className={`block w-auto select-none ${sizeClass}`}
       draggable={false}
     />
   );

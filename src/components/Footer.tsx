@@ -24,14 +24,25 @@ export function Footer({ onNavigate }: FooterProps) {
               Independent insurance brokerage helping individuals and families compare ACA
               health, private health, life, dental, and vision coverage.
             </p>
-            <p className="text-[13.5px] text-[#465A73]">
-              Contact details (update before launch):{' '}
-              <a
-                href="mailto:support@meridiancoveragegroup.com"
-                className="font-medium text-[#1D63B8] hover:underline"
-              >
-                support@meridiancoveragegroup.com
-              </a>
+            <p className="text-[13.5px] text-[#465A73] space-y-1">
+              <span className="block">
+                Or speak with a licensed representative:{' '}
+                <a
+                  href="tel:+17736476575"
+                  className="font-semibold text-[#1D63B8] hover:underline whitespace-nowrap"
+                >
+                  (773) 647-6575
+                </a>
+              </span>
+              <span className="block">
+                Email:{' '}
+                <a
+                  href="mailto:meridiancoveragegroup@gmail.com"
+                  className="font-medium text-[#1D63B8] hover:underline break-all"
+                >
+                  meridiancoveragegroup@gmail.com
+                </a>
+              </span>
             </p>
           </div>
 

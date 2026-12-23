@@ -153,7 +153,7 @@ export function IntakeFormSection({
       tcpaOptIn: true,
       consentText: CONSENT_COPY,
       consentTimestampIso,
-      effectiveDateVersion: '2026-12-20',
+      effectiveDateVersion: '2026-12-22',
       attribution: collectAttribution(),
     });
 
@@ -242,21 +242,35 @@ export function IntakeFormSection({
               </ul>
             </div>
 
-            <div className="mt-7 sm:mt-10 rounded-[12px] bg-white/8 border border-white/14 p-4 text-[13px] leading-relaxed text-white/82">
-              <div className="flex items-center gap-2 font-semibold text-white mb-1">
-                <Lock className="h-4 w-4 shrink-0 text-[#DEC07C]" />
-                Private &amp; respectful outreach
-              </div>
-              Submissions are kept private, encrypted in transit, and never sold to data
-              brokers. Read our{' '}
-              <button
-                type="button"
-                onClick={onOpenPrivacy}
-                className="font-semibold underline underline-offset-2 text-white hover:text-[#93C5FD]"
+            <div className="mt-7 sm:mt-10 space-y-3">
+              <a
+                href="tel:+17736476575"
+                className="block rounded-[12px] bg-[#1D63B8]/35 border border-[#93C5FD]/30 px-4 py-3 text-[13.5px] leading-snug text-white transition-colors hover:bg-[#1D63B8]/55"
               >
-                Privacy Policy
-              </button>
-              .
+                <span className="block text-[12px] text-[#93C5FD] font-medium">
+                  Or speak with a licensed representative
+                </span>
+                <span className="font-bold text-[16px] tracking-[0.01em] text-white">
+                  (773) 647-6575
+                </span>
+              </a>
+
+              <div className="rounded-[12px] bg-white/8 border border-white/14 p-4 text-[13px] leading-relaxed text-white/82">
+                <div className="flex items-center gap-2 font-semibold text-white mb-1">
+                  <Lock className="h-4 w-4 shrink-0 text-[#DEC07C]" />
+                  Private &amp; respectful outreach
+                </div>
+                Submissions are kept private, encrypted in transit, and never sold to data
+                brokers. Read our{' '}
+                <button
+                  type="button"
+                  onClick={onOpenPrivacy}
+                  className="font-semibold underline underline-offset-2 text-white hover:text-[#93C5FD]"
+                >
+                  Privacy Policy
+                </button>
+                .
+              </div>
             </div>
           </div>
 

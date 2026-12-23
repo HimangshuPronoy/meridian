@@ -61,7 +61,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
           : ''
       }`}
     >
-      <div className="mx-auto flex h-[68px] sm:h-[76px] max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-[72px] sm:h-[82px] max-w-[1360px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-10">
         {/* Brand */}
         <button
           type="button"
@@ -69,7 +69,7 @@ export function Header({ activeView, activeSection = 'coverage', onNavigate }: H
           className="shrink-0 text-left focus-visible:outline-2"
           aria-label="Meridian Coverage Group home"
         >
-          <MeridianLogo compact />
+          <MeridianLogo header />
         </button>
 
         {/* Desktop Nav Tabs */}
