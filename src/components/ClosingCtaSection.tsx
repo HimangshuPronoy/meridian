@@ -73,6 +73,8 @@ export function ClosingCtaSection({ onStartQuote }: ClosingCtaSectionProps) {
                 <img
                   src={closingImg}
                   alt="Smiling young family holding hands on a sunlit tree-lined park pathway"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>

@@ -93,6 +93,8 @@ export function HealthCoverageSection({ onSelectInterest }: CoverageSectionsProp
                 <img
                   src={guidanceImg}
                   alt="Smiling couple reviewing health coverage options on a tablet in a sunlit kitchen"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>

@@ -113,6 +113,8 @@ export function HeroSection({ onSelectInterest, onSeeHowItWorks }: HeroSectionPr
                 <img
                   src={heroImg}
                   alt="Smiling parents and two young children relaxing together on a sunlit living room sofa"
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover object-[center_24%]"
                 />
                 {/* Soft subtle lower fade on mobile so the overlapping card pops crisply */}

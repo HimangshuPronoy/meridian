@@ -6,9 +6,56 @@
     <meta name="color-scheme" content="only light" />
     <meta name="supported-color-schemes" content="light" />
     <meta name="theme-color" content="#FFFFFF" />
-    <title>Meridian Coverage Group — Health, Life, Dental & Vision</title>
+    <meta name="robots" content="index, follow" />
+
+    <title>Meridian Coverage Group — Health Insurance, Life, Dental &amp; Vision</title>
+    <meta
+      name="description"
+      content="Compare ACA Marketplace and private health insurance, life, dental, and vision options with licensed Meridian Coverage Group representatives. Call (773) 647-6575."
+    />
+    <meta name="author" content="Meridian Coverage Group" />
+    <link rel="canonical" href="https://meridiancoveragegroup.netlify.app/" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Meridian Coverage Group" />
+    <meta property="og:locale" content="en_US" />
+    <meta
+      property="og:title"
+      content="Meridian Coverage Group — Health Insurance, Life, Dental &amp; Vision"
+    />
+    <meta
+      property="og:description"
+      content="Compare health insurance, life, dental, and vision options with licensed representatives by text or quick call. Call (773) 647-6575."
+    />
+    <meta property="og:url" content="https://meridiancoveragegroup.netlify.app/" />
+    <meta property="og:image" content="https://meridiancoveragegroup.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Meridian Coverage Group — Clear coverage for every chapter ahead"
+    />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Meridian Coverage Group — Health Insurance, Life, Dental &amp; Vision"
+    />
+    <meta
+      name="twitter:description"
+      content="Compare health insurance, life, dental, and vision options with licensed representatives by text or call."
+    />
+    <meta name="twitter:image" content="https://meridiancoveragegroup.netlify.app/og-image.jpg" />
+
+    <!-- Icons & Manifest -->
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- GitHub Pages SPA path restore -->
     <script>
-      // Restore clean path when redirected from public/404.html (GitHub Pages SPA fallback)
       (function () {
         var params = new URLSearchParams(window.location.search);
         var restored = params.get('__route');
@@ -18,18 +65,111 @@
         }
       })();
     </script>
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta
-      name="description"
-      content="Meridian Coverage Group is an independent insurance brokerage helping individuals and families compare health insurance, private plans, life, dental, and vision options."
-    />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured Data: InsuranceAgency + FAQPage (verified facts only) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "InsuranceAgency",
+            "name": "Meridian Coverage Group",
+            "legalName": "Meridian Coverage Group LLC",
+            "url": "https://meridiancoveragegroup.netlify.app/",
+            "logo": "https://meridiancoveragegroup.netlify.app/logos/meridian-lockup-navy.png",
+            "image": "https://meridiancoveragegroup.netlify.app/og-image.jpg",
+            "telephone": "+1-773-647-6575",
+            "email": "meridiancoveragegroup@gmail.com",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "4230 NW 107th Ave, Apt 3501",
+              "addressLocality": "Doral",
+              "addressRegion": "FL",
+              "postalCode": "33178",
+              "addressCountry": "US"
+            },
+            "areaServed": {
+              "@type": "Country",
+              "name": "United States"
+            },
+            "identifier": {
+              "@type": "PropertyValue",
+              "propertyID": "Florida Agency License",
+              "value": "L139720"
+            },
+            "knowsAbout": [
+              "Health Insurance",
+              "ACA Marketplace Plans",
+              "Private Health Insurance",
+              "Life Insurance",
+              "Dental Insurance",
+              "Vision Insurance"
+            ]
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What types of insurance does Meridian Coverage Group help with?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We operate as an independent brokerage focused on ACA Marketplace health plans, private health options, life insurance, dental coverage, and vision coverage. Availability varies by state, carrier, and eligibility."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I know if I qualify for ACA subsidies?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "ACA premium tax credits depend on your state, household size, and estimated annual household income. When you share those basics in our intake form, a licensed representative can check potential subsidy savings and compare them against private options."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does submitting the form lock me into buying a plan?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Never. Submitting the intake form simply lets a licensed representative prepare options for you to review. Form submission does not guarantee coverage, subsidy eligibility, pricing, or policy binding."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Can we just text instead of jumping on a long phone call?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. If you check the opt-in box, we can reach out by text first so you can review options at your own pace and schedule a quick call whenever it is convenient. Reply STOP anytime to opt out."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How is my information kept private?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Submissions are kept private, encrypted in transit, and restricted to authorized representatives and service providers needed to respond to your inquiry and maintain consent records. We do not sell personal information as a data broker."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is there an extra fee to work with a licensed rep?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "No. If you choose to enroll in a plan, the insurance carrier typically pays the brokerage a standard commission. Plan premiums are regulated and do not cost more when you enroll with our help."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="bg-white text-[#10243E] antialiased selection:bg-[#1D63B8]/18 selection:text-[#0C2545]">
     <div id="root"></div>

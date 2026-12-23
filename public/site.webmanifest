@@ -1,0 +1,21 @@
+{
+  "name": "Meridian Coverage Group",
+  "short_name": "Meridian",
+  "description": "Independent insurance brokerage for health insurance (ACA & private), life, dental, and vision coverage.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

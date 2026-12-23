@@ -14,6 +14,7 @@ import { LegalPages } from './components/LegalPages';
 import { Footer } from './components/Footer';
 import { QuoteLandingPage } from './components/QuoteLandingPage';
 import { FloatingCallButton } from './components/FloatingCallButton';
+import { applyRouteSeo } from './lib/seo';
 import type { CoverageInterest } from './data/siteData';
 
 type AppRoute =
@@ -100,6 +101,10 @@ export default function App() {
   const [isFormInView, setIsFormInView] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [pastHero, setPastHero] = useState(false);
+
+  useEffect(() => {
+    applyRouteSeo(window.location.pathname, window.location.hash);
+  }, [route]);
 
   useEffect(() => {
     const sync = () => {
